@@ -1,5 +1,7 @@
 # Lenovo Vantage for Linux
-This shell script helps you to provide [Lenovo Vantage](https://www.lenovo.com/us/en/software/vantage) in GNU/Linux operating system.
+This app helps you to provide [Lenovo Vantage](https://www.lenovo.com/us/en/software/vantage) in GNU/Linux operating system.
+
+The interface is a modern dark GTK3 app: feature cards with toggle switches, a segmented thermal-mode selector, a live battery overview and toast notifications. The original zenity version is still installed as `vantage-zenity` as a lightweight fallback.
 
 ## :rocket: Features
 ![image](images/main_menu.png)
@@ -16,7 +18,7 @@ This shell script helps you to provide [Lenovo Vantage](https://www.lenovo.com/u
 
 First of all, you need to clone the repository with this command:
 ```bash
-git clone https://github.com/niizam/vantage.git
+git clone https://github.com/mugi789/vantage	
 cd vantage
 ```
 Then you can easily run this command:
@@ -34,7 +36,8 @@ sudo make uninstall
 ```
 
 ## :warning: Requirements
-* `zenity`
+* `python3-gi` (PyGObject) and GTK 3
+* `zenity` (only for the `vantage-zenity` fallback)
 * `xorg-xinput` or `xinput`
 * `networkmanager`
 * `pulseaudio` or `pipewire-pulse`
@@ -44,14 +47,14 @@ if they are not already installed, you can install them using your package manag
 
 For Arch Linux:
 ```bash
-sudo pacman -S zenity xorg-xinput networkmanager
+sudo pacman -S zenity xorg-xinput networkmanager python-gobject gtk3
 ``` 
 For Debian derivatives (Ubuntu, Mint, Pop!_OS, etc):
 ```bash
-sudo apt install zenity xinput
+sudo apt install zenity xinput python3-gi gir1.2-gtk-3.0
 ```
 For Fedora:
 ```bash
-sudo dnf install zenity xinput NetworkManager pipewire-pulseaudio
+sudo dnf install zenity xinput NetworkManager pipewire-pulseaudio python3-gobject gtk3
 ```
 ---
